@@ -9,6 +9,7 @@
   --metal-gold:linear-gradient(180deg,#f9e7c3 0,#e9c58d 28%,#d8ab68 56%,#efcf9b 100%); --metal-gold-on:linear-gradient(180deg,#fff3d8 0,#f4d9ac 28%,#e6bf82 56%,#f8e0b5 100%);
   --sheen:linear-gradient(112deg,#2f7d5e00 6%,#2f7d5e40 17%,#3f8f6f73 23%,#2f7d5e40 29%,#2f7d5e00 44%);
   --metal-second:linear-gradient(105deg,#1c5a43 0,#21654c 30%,#287055 44%,#21634b 58%,#1c5a43 100%);
+  --bar:inset 0 -2px 0 var(--gold),0 8px 22px -12px #0b281e80;
   --metal-line:linear-gradient(90deg,#103d2c,#8fcbb0 25%,#1c5a42 50%,#b9e3cf 74%,#103d2c);
   --out:cubic-bezier(.16,.84,.24,1); --swing:cubic-bezier(.6,.02,.2,1);
 }
@@ -25,7 +26,7 @@ p{margin:0 0 1em;max-width:62ch;text-wrap:pretty} p:last-child{margin-bottom:0}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 ul{list-style:none;margin:0;padding:0}
 .icon{flex:none;display:block}
-:focus-visible{outline:3px solid var(--bronze);outline-offset:3px} .hero :focus-visible,.top :focus-visible,.foot :focus-visible,.band :focus-visible,.menu :focus-visible,.film :focus-visible,.opener :focus-visible,.lightbox :focus-visible{outline-color:var(--gold)}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px} .hero :focus-visible,.over:not(.solid) :focus-visible,.foot :focus-visible,.band :focus-visible,.menu :focus-visible,.film :focus-visible,.opener :focus-visible,.lightbox :focus-visible{outline-color:var(--gold)}
 .wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
 .skip{position:absolute;left:-999px;background:#fff;padding:.7rem 1rem;z-index:99}.skip:focus{left:1rem;top:1rem}
 .eyebrow{font:600 .84rem/1.4 var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--bronze);margin:0 0 .45rem}
@@ -39,14 +40,15 @@ ul{list-style:none;margin:0;padding:0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:1.6rem}
 
 /* header */
-.top{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.4rem);padding:.85rem max(var(--pad),calc((100vw - 1560px)/2 + var(--pad)));background:var(--metal-deep);color:#fff;position:sticky;top:0;z-index:15;transition:background .35s,box-shadow .35s}
+.top{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.4rem);padding:.85rem max(var(--pad),calc((100vw - 1560px)/2 + var(--pad)));background:var(--card);color:var(--green);box-shadow:var(--bar);position:sticky;top:0;z-index:15;transition:background .35s,color .35s,box-shadow .35s}
 .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;font:500 1.4rem/1.15 var(--display);white-space:nowrap} .top .brand{margin-right:auto}
 .brand small{display:block;font:500 .8rem/1.3 var(--text);opacity:.88;margin-top:.15rem}
 .brand img{width:50px;height:50px;object-fit:contain;background:#fff;border-radius:9px;padding:4px}
-.top nav{display:flex;gap:clamp(1rem,1.9vw,2.1rem);font-weight:500} .top nav a{text-decoration:none;padding:.35rem 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .3s} .top nav a:hover,.top nav a[aria-current]{background-size:100% 2px}
+.top nav{display:flex;gap:clamp(1rem,1.9vw,2.1rem);font-weight:500} .top nav a{--under:var(--green);text-decoration:none;padding:.35rem 0;background:linear-gradient(var(--under),var(--under)) 0 100%/0 2px no-repeat;transition:background-size .3s} .top nav a:hover,.top nav a[aria-current]{background-size:100% 2px}
 .btn-top{white-space:nowrap;min-height:2.8rem;padding-inline:1.2rem}
-.menu-btn{display:none;align-items:center;gap:.5rem;background:none;border:1px solid #ffffff99;border-radius:var(--r-btn);color:inherit;font:600 1rem var(--text);padding:.6rem 1rem;cursor:pointer}
-.over{position:fixed;inset:0 0 auto;background:none} .over.solid{background:var(--metal-deep);box-shadow:0 6px 24px -10px #0009}
+.menu-btn{display:none;align-items:center;gap:.5rem;background:none;border:1px solid color-mix(in srgb,currentColor 60%,transparent);border-radius:var(--r-btn);color:inherit;font:600 1rem var(--text);padding:.6rem 1rem;cursor:pointer}
+/* see-through over the welcome photo, ivory once scrolled, so it never sits green on green */
+.over{position:fixed;inset:0 0 auto} .over:not(.solid){background:#fffdf900;color:#fff;box-shadow:inset 0 -2px 0 #e9c58d00,0 8px 22px -12px #0b281e00} .over:not(.solid) nav a{--under:var(--gold)}
 .menu{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;background:var(--metal-deep);color:#fff;padding:1.2rem var(--pad) 2rem} .menu[open]{display:flex;flex-direction:column;gap:1.4rem}
 .menu button{align-self:flex-end;background:none;border:1px solid #fff9;border-radius:var(--r-btn);color:#fff;font:600 1rem var(--text);padding:.6rem 1rem;cursor:pointer}
 .menu nav{display:grid;gap:.1rem;font:500 1.75rem/1.55 var(--display);margin-top:auto} .menu nav a{text-decoration:none} .menu .menu-more{font:500 1.05rem/2 var(--text);grid-template-columns:1fr 1fr;color:var(--gold);margin:0 0 auto;border-top:1px solid #ffffff2e;padding-top:1rem}
@@ -116,18 +118,38 @@ textarea{min-height:6rem;resize:vertical}
 .house-inset{position:absolute;left:0;bottom:0;width:36%;border:6px solid var(--ivory);transform:translate3d(calc(var(--ry)*-34px),calc(var(--rx)*26px),90px) rotateX(calc(var(--rx)*8deg)) rotateY(calc(var(--ry)*11deg))} .house-inset img{width:100%;aspect-ratio:1;object-fit:cover}
 .good{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)} .good li{display:flex;align-items:center;gap:1rem;font-weight:600;padding:1.6rem 1rem 0 0} .good .icon{color:var(--bronze)}
 
-/* room stage */
+/* room stage, "swap places": one big card and the next room as a small card. Classes set in site.js:
+   .front big, .next small, .past just left, .wait the rest. Without JS the cards stay a plain row. */
 .stage-nav button{display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:50%;border:1px solid var(--green);background:none;color:var(--green);cursor:pointer;transition:background .2s,color .2s} .stage-nav button:hover{background:var(--green);color:#fff}
 .stage-nav{display:none} .stage-pause .i-play,.still .stage-pause .i-pause{display:none} .still .stage-pause .i-play{display:block} .stage-nav .stage-pause[hidden]{display:none} .stage-nav .stage-pause{order:-1}
-@media (max-width:1180px){.auto .stage-nav{display:flex;justify-content:center;margin-top:1.2rem} .stage-nav>:not(.stage-pause){display:none}}
-@media (min-width:1181px){
-  .stays{overflow-x:clip}
-  .stage.on .cards{display:grid;grid-template-columns:1fr;justify-items:center;perspective:1500px;perspective-origin:50% 38%;padding:1rem 0 2.6rem}
-  .stage.on .card{grid-area:1/1;width:min(25.5rem,31vw);z-index:calc(10 - var(--a));--rx:0;--ry:0;transform:translate3d(calc(var(--k)*min(21.5rem,24.5vw)),0,calc(var(--a)*-210px)) rotateY(calc(var(--k)*-27deg + var(--ry)*5deg)) rotateX(calc(var(--rx)*4deg));transition:transform .6s var(--swing),box-shadow .6s;cursor:pointer}
-  .stage.on .card:hover{transition-duration:.35s,.6s} .stage.on .front{box-shadow:0 44px 70px -34px #0b281ea6} .stage.on .card-photo{position:absolute;inset:0;transition:inset .6s var(--swing)} .stage.on .card-photo picture,.stage.on .card-photo img{height:100%;aspect-ratio:auto} .stage.on .card-body{margin-top:auto;flex:none;transition:opacity .3s .25s} .stage.on .card{height:min(33rem,42vw)} .stage.on .front .card-photo{bottom:12.4rem} .stage.on .card:not(.front) .card-body{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
-  .stage.on .card h3{font-size:1.55rem} .stage.on .card-price b{font-size:1.9rem} .stage.on .card-body{padding:1.3rem 1.5rem 1.4rem}
-  .stage.on .stage-nav{display:flex;justify-content:center;align-items:center;gap:1.2rem} .stage-tabs{display:flex} .stage-nav .stage-tabs button{display:block;width:auto;height:auto;border:0;border-radius:0;padding:.7rem 1.3rem;text-align:left;font:600 .97rem/1.4 var(--text);color:var(--soft);background:linear-gradient(var(--green),var(--green)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--out),color .2s} .stage-nav .stage-tabs button:hover{color:var(--green)} .stage-nav .stage-tabs [aria-pressed=true]{color:var(--green);background-size:100% 2px} .auto.on .stage-tabs button{position:relative} .auto.on .stage-tabs [aria-pressed=true]{background-size:0 2px} .auto.on .stage-tabs [aria-pressed=true]::before{content:'';position:absolute;inset:auto 0 0;height:2px;background:#103d2c33} .auto.on .stage-tabs [aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--green);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .1s linear} .stage-tabs span{display:block;font:600 1.15rem/1.3 var(--display);font-variant-numeric:lining-nums;color:var(--ink)}
+.stays{overflow-x:clip} .stage{container-type:inline-size}
+.stage.on .cards{--h:clamp(24rem,min(43cqw,66svh),35rem);--t:1.15s var(--swing);display:block;position:relative;height:calc(var(--h) + 1.6rem);margin:0;padding:0;overflow:visible;perspective:1800px;perspective-origin:50% 45%;touch-action:pan-y}
+.stage.on .card{--rx:0;--ry:0;position:absolute;overflow:visible;display:block;background:none;box-shadow:none;cursor:pointer;transition:left var(--t),top var(--t),width var(--t),height var(--t),transform var(--t),opacity .8s,visibility 0s}
+.stage.on .front{left:1.1cqw;top:0;width:59.5cqw;height:var(--h);z-index:3;transform:rotateY(calc(8deg + var(--ry)*4deg)) rotateX(calc(var(--rx)*3deg))}
+.stage.on .next,.stage.on .wait{left:66.8cqw;top:1.2rem;width:31.6cqw;height:calc(var(--h) - 2.4rem);z-index:2} .stage.on .next{transform:rotateY(calc(-9deg + var(--ry)*5deg)) rotateX(calc(var(--rx)*4deg))}
+.stage.on .past{left:1.1cqw;top:0;width:59.5cqw;height:var(--h);z-index:1;transform:translate3d(-16rem,0,-700px) rotateY(40deg)} .stage.on .wait{z-index:1;transform:translate3d(15rem,0,-420px) rotateY(-55deg)}
+.stage.on .past,.stage.on .wait{opacity:0;visibility:hidden;pointer-events:none;transition:left var(--t),top var(--t),width var(--t),height var(--t),transform var(--t),opacity .8s,visibility 0s .8s}
+.stage.on .card-photo{position:absolute;inset:0;border-radius:var(--r);box-shadow:0 34px 60px -30px #0b281ea6;transition:inset var(--t)} .stage.on .card-photo picture,.stage.on .card-photo img{height:100%;aspect-ratio:auto} .stage.on .tag{bottom:auto;top:.9rem;left:.9rem}
+.stage.on .card-body{position:absolute;left:2.2rem;bottom:-.9rem;width:min(27.5rem,calc(100% - 4.4rem));height:10.4rem;padding:1.2rem 1.5rem 1.3rem;display:grid;grid-template:auto auto 1fr/1fr auto;align-items:end;background:var(--card);border-radius:var(--r);box-shadow:0 22px 40px -16px #0b281e8c;transition:left var(--t),bottom var(--t),width var(--t),height var(--t),border-radius var(--t)}
+.stage.on .next .card-photo,.stage.on .wait .card-photo{inset:0 0 10rem} .stage.on .next .card-body,.stage.on .wait .card-body{left:0;bottom:0;width:100%;height:10.4rem;border-radius:0 0 var(--r) var(--r)}
+.stage.on .card h3{grid-column:1/-1;font-size:clamp(1.3rem,2.2cqw,1.75rem)} .stage.on .meta{grid-column:1/-1;margin:.35rem 0 0} .stage.on .card-price{margin:0;align-self:end} .stage.on .card-price b{font-size:1.75rem}
+.stage.on .go{display:none} .stage.on .card-foot .link{padding:.7rem 1.3rem;border:1px solid var(--metal-edge);border-radius:var(--r-btn);background:var(--metal) border-box;box-shadow:var(--metal-lift);color:#fff;text-decoration:none} .stage.on .card-foot .link:hover{background:var(--metal-on) border-box}
+.stage.on .stage-nav{display:flex;justify-content:center;align-items:center;gap:1.2rem;margin-top:1.5rem}
+.stage-tabs{display:flex} .stage-nav .stage-tabs button{display:block;width:auto;height:auto;border:0;border-radius:0;padding:.7rem 1.3rem;text-align:left;font:600 .97rem/1.4 var(--text);color:var(--soft);background:linear-gradient(var(--green),var(--green)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--out),color .2s} .stage-nav .stage-tabs button:hover{color:var(--green)} .stage-nav .stage-tabs [aria-pressed=true]{color:var(--green);background-size:100% 2px} .auto.on .stage-tabs button{position:relative} .auto.on .stage-tabs [aria-pressed=true]{background-size:0 2px} .auto.on .stage-tabs [aria-pressed=true]::before{content:'';position:absolute;inset:auto 0 0;height:2px;background:#103d2c33} .auto.on .stage-tabs [aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--green);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .1s linear} .stage-tabs span{display:block;font:600 1.15rem/1.3 var(--display);font-variant-numeric:lining-nums;color:var(--ink)}
+/* narrower: the tabs become short bars */
+@container (min-width:1160px){.stage.on .stage-nav{justify-content:flex-start}} /* leaves the corner free for the WhatsApp button */
+@container (max-width:1159px){.stage-nav .stage-tabs{gap:.4rem} .stage-nav .stage-tabs button{width:2.6rem;height:2.75rem;padding:0;font-size:0;background:linear-gradient(#103d2c33,#103d2c33) 0 50%/100% 4px no-repeat} .stage-nav .stage-tabs span{display:none} .stage-nav .stage-tabs [aria-pressed=true],.auto.on .stage-tabs [aria-pressed=true]{background:linear-gradient(var(--green),var(--green)) 0 50%/100% 4px no-repeat} .auto.on .stage-tabs [aria-pressed=true]{background-image:linear-gradient(#103d2c33,#103d2c33)} .auto.on .stage-tabs [aria-pressed=true]::before{display:none} .auto.on .stage-tabs [aria-pressed=true]::after{inset:calc(50% - 2px) 0 auto;height:4px}}
+/* phones and upright tablets: big card on top, the next room as a strip under it */
+@container (max-width:819px){
+  .stage.on .cards{--h:clamp(24rem,60cqw,32rem);height:calc(var(--h) + 10rem);perspective:1100px}
+  .stage.on .front,.stage.on .past{left:0;width:100cqw} .stage.on .front{transform:none} .stage.on .past{transform:translate3d(-30cqw,0,-420px) rotateY(32deg)}
+  .stage.on .next,.stage.on .wait{left:0;top:calc(var(--h) + 2.1rem);width:100cqw;height:7.6rem} .stage.on .next{transform:none} .stage.on .wait{transform:translate3d(0,3.5rem,-260px) rotateX(-45deg)}
+  .stage.on .stage-nav{gap:.7rem} .stage-nav>button{flex:none} .stage-nav .stage-tabs{flex:0 1 14.6rem;min-width:0;gap:.3rem} .stage-nav .stage-tabs button{flex:1;width:auto;min-width:0}
+  .stage.on .card-body{left:.8rem;width:calc(100% - 1.6rem);bottom:-.7rem;padding:1.1rem 1.2rem 1.2rem}
+  .stage.on .next .card-photo,.stage.on .wait .card-photo{inset:0 62% 0 0;border-radius:var(--r) 0 0 var(--r)} .stage.on .next .card-body,.stage.on .wait .card-body{left:38%;width:62%;height:100%;padding:.9rem 1.1rem;border-radius:0 var(--r) var(--r) 0}
+  .stage.on .next .card-foot,.stage.on .wait .card-foot,.stage.on .next .tag,.stage.on .wait .tag{display:none} .stage.on .next h3{font-size:1.15rem} .stage.on .next .meta{font-size:.85rem;gap:.1rem .7rem} .stage.on .next .card-price b{font-size:1.3rem}
 }
+@container (max-width:319px){.stage.on .next h3{font-size:1rem;line-height:1.2} .stage.on .next .card-body,.stage.on .wait .card-body{padding:.6rem .8rem} .stage.on .next .meta{font-size:.78rem;margin-top:.2rem}}
 
 /* walk through the house: photo strip first, 3D scene when .live */
 .walk{background:var(--metal-deep);color:#fff} .walk :focus-visible{outline-color:var(--gold)} .walk canvas,.walk-nav,.walk-head .link{display:none} .walk-stage{padding-block:var(--gap)} .walk-head{padding-inline:var(--pad);margin-bottom:1.8rem} .walk h2,.walk h3{color:#f6dcb2} .walk .link{color:var(--gold)}
@@ -155,7 +177,6 @@ textarea{min-height:6rem;resize:vertical}
     /* sections rise into place as the page scrolls; separate translate/scale so the pointer tilt still works */
     @media (min-width:901px){.stays .sec-head,.house-copy,.layers,.good li,.band-in>div,.around .sec-head,.sights li,.says,.find-copy,.find iframe,.far{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 85%} .layers,.find iframe{animation-name:rise-big} .good li:nth-child(2),.sights li:nth-child(2){animation-range:entry 8% entry 95%} .good li:nth-child(n+3),.sights li:nth-child(n+3){animation-range:entry 16% entry 100%}
       @keyframes rise{from{opacity:0;translate:0 4rem}} @keyframes rise-big{from{opacity:0;translate:0 5rem;scale:.92}}}
-    @media (max-width:1180px){.stays .card{animation:pass linear both;animation-timeline:view(inline)}@keyframes pass{0%{transform:perspective(900px) rotateY(-34deg) scale(.9)}42%,62%{transform:perspective(900px)}100%{transform:perspective(900px) rotateY(34deg) scale(.9)}}}
   }}
 
 /* attractions and reviews */

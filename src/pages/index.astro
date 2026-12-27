@@ -35,7 +35,7 @@ const said = [reviews[2], ...reviews.filter((r) => r !== reviews[2])];
   <section class="stays wrap" id="stays">
     <div class="sec-head"><div><p class="eyebrow">Our stays</p><h2>Choose Your Stay</h2></div><a class="more" href={u('/rooms/')}>View All Stays <Icon name="arrow-right" size={18} /></a></div>
     <div class="stage" data-stage role="group" aria-label="Rooms and apartments">
-      <RoomCards />
+      <RoomCards big />
       <div class="stage-nav"><button type="button" data-sprev aria-label="Previous room"><Icon name="chevron-left" size={22} /></button><div class="stage-tabs"></div><button type="button" data-snext aria-label="Next room"><Icon name="chevron-right" size={22} /></button><button type="button" class="stage-pause" data-spause aria-label="Pause the slides" hidden><Icon name="pause" size={18} class="i-pause" /><Icon name="play" size={18} class="i-play" /></button></div>
     </div>
   </section>

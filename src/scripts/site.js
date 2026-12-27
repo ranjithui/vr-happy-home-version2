@@ -60,39 +60,37 @@ if (!calm && matchMedia('(hover: hover)').matches) glide();
 const walk = $('[data-walk].live');
 if (walk) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); import('./walk.js').then((m) => m.startWalk(walk)).catch(() => walk.classList.remove('live')); }, { rootMargin: '1200px 0px' }).observe(walk);
 
-// 3D room stage: five cards in an arc on wide screens, a swipe row on small ones
+// 3D room stage: a big card and the next room as a small card; they swap places
 const stage = $('[data-stage]');
 if (stage) {
-  const cards = $$('.card', stage), n = cards.length, wide = matchMedia('(min-width: 1181px)'); let at = 3, wasFront = true, since = 0;
+  const row = $('.cards', stage), cards = $$('.card', stage), n = cards.length, EVERY = 4500, TICK = 100; let at = 0, wasFront = true, since = 0, held = 0;
   const tabs = cards.map((c, i) => { const b = document.createElement('button'), p = document.createElement('span'); b.type = 'button'; b.textContent = $('h3', c).textContent; p.textContent = $('.card-price b', c).textContent; b.append(p); b.addEventListener('click', () => go(i)); $('.stage-tabs', stage).append(b); return b; });
   const go = (k) => {
     at = (k + n) % n; since = 0; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === at));
-    cards.forEach((c, i) => { const d = ((i - at + n + 2) % n) - 2; c.style.setProperty('--k', d); c.style.setProperty('--a', Math.abs(d)); c.classList.toggle('front', d === 0); });
+    cards.forEach((c, i) => { const d = (i - at + n) % n; c.classList.remove('front', 'next', 'past', 'wait'); c.classList.add(d === 0 ? 'front' : d === 1 ? 'next' : d === n - 1 ? 'past' : 'wait'); });
   };
-  const mode = () => stage.classList.toggle('on', wide.matches); wide.addEventListener('change', mode); mode(); go(at);
+  go(at); stage.classList.add('on');
   $('[data-sprev]', stage).addEventListener('click', () => go(at - 1)); $('[data-snext]', stage).addEventListener('click', () => go(at + 1));
+  // a click on the small card brings it forward; a click on the big card, or on any Enquire button, follows its link
+  let swiped = false;
   cards.forEach((c, i) => {
-    // a click on a side card brings it forward; a click on the front card follows its link
     c.addEventListener('pointerdown', () => { wasFront = i === at; });
-    c.addEventListener('click', (e) => { if (wide.matches && !wasFront) { e.preventDefault(); go(i); } wasFront = true; });
+    c.addEventListener('click', (e) => { if (swiped) e.preventDefault(); else if (!wasFront && !e.target.closest('.card-foot')) { e.preventDefault(); go(i); } else if (e.target.closest('.card-photo')) $('h3 a', c).click(); wasFront = true; swiped = false; });
   });
-  // the slides move on by themselves; they wait while a guest reads, touches or tabs through them
+  let x0 = null, y0 = 0;
+  row.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false; held = Date.now() + 8000; }, { passive: true });
+  row.addEventListener('touchend', (e) => { const t = e.changedTouches[0], dx = t.clientX - x0; if (x0 !== null && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(t.clientY - y0) * 1.5) { swiped = true; go(at + (dx < 0 ? 1 : -1)); setTimeout(() => { swiped = false; }, 400); } x0 = null; }, { passive: true });
+  // the slides move on by themselves; they wait while a guest moves the mouse over them, touches or tabs through them
   if (!calm) {
-    const EVERY = 3000, TICK = 100, row = $('.cards', stage), stop = $('[data-spause]', stage); let off = false, seen = false, over = false, held = 0;
-    const turn = () => {
-      if (wide.matches) return go(at + 1);
-      since = 0; const x = (c) => c.getBoundingClientRect().left - cards[0].getBoundingClientRect().left, max = row.scrollWidth - row.clientWidth;
-      const next = cards.find((c) => x(c) > row.scrollLeft + 8); row.scrollTo({ left: row.scrollLeft >= max - 8 || !next ? 0 : x(next), behavior: 'smooth' });
-    };
+    const stop = $('[data-spause]', stage); let off = false, seen = false;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.4 }).observe(row);
-    cards.forEach((c, i) => { c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = c; }); c.addEventListener('pointerleave', () => { over = false; }); });
-    row.addEventListener('touchstart', () => { held = Date.now() + 8000; }, { passive: true });
+    row.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) held = Math.max(held, Date.now() + 2000); });
     stop.hidden = false; stage.classList.add('auto');
     stop.addEventListener('click', () => { off = !off; stage.classList.toggle('still', off); stop.setAttribute('aria-label', off ? 'Play the slides' : 'Pause the slides'); });
     setInterval(() => {
-      const reading = over && (!wide.matches || over === cards[at]), tabbing = $(':focus-visible', stage);
-      if (off || !seen || reading || (tabbing && tabbing !== stop) || document.hidden || Date.now() < held || $('dialog[open]') || document.documentElement.classList.contains('intro-on')) return;
-      since += TICK; if (since >= EVERY) turn(); stage.style.setProperty('--p', since / EVERY);
+      const tabbing = $(':focus-visible', stage);
+      if (off || !seen || (tabbing && tabbing !== stop) || document.hidden || Date.now() < held || $('dialog[open]') || document.documentElement.classList.contains('intro-on')) return;
+      since += TICK; if (since >= EVERY) go(at + 1); stage.style.setProperty('--p', since / EVERY);
     }, TICK);
   }
 }
