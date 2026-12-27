@@ -1,0 +1,33 @@
+---
+// Loading film for the home page. Shown once per visit; add ?intro to the address to see it again.
+// Must sit first inside <main>: the inline script runs before the page behind it is painted.
+import { u } from '../data/site.js';
+// [words, first second, last second], matched to the cuts printed by scripts/6_intro.py
+const beats = [
+  [['Service apartments', 'in Coimbatore'], [0.1, 1.45], 2.6],
+  [['New city.'], [2.8], 3.95],
+  [['Same comfort', 'of home.'], [4.1, 4.3], 5.5],
+];
+---
+<div class="opener" data-intro role="region" aria-label="Welcome film" hidden>
+  <video data-intro-film muted playsinline preload="none" poster={u('/videos/intro/intro-poster.webp')} data-src={u('/videos/intro/intro-desktop.mp4')} data-big={u('/videos/intro/intro-4k.mp4')} aria-hidden="true" tabindex="-1"></video>
+  <div class="door door-l"><canvas></canvas><b aria-hidden="true">Come</b></div>
+  <div class="door door-r"><canvas></canvas><b aria-hidden="true">on in.</b></div>
+  <div class="intro-words" aria-hidden="true">
+    {beats.map(([lines, from, to]) => <p data-to={to}>{lines.map((l, i) => <span data-from={from[i]}>{l.split(' ').map((w, k) => <i style={`--d:${k}`}>{w}</i>)}</span>)}</p>)}
+  </div>
+  <small class="intro-credit">Film made with Google Flow from our own photos</small>
+  <button type="button" data-intro-skip>Skip film</button>
+  <div class="intro-bar" aria-hidden="true"></div>
+</div>
+<script is:inline>
+  (() => {
+    let seen; try { seen = sessionStorage.getItem('intro'); } catch { seen = null; }
+    const again = new URLSearchParams(location.search).has('intro');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || (!again && (seen || location.hash))) return;
+    document.documentElement.classList.add('intro-on');
+    document.querySelector('[data-intro]').hidden = false;
+    // if the main script never arrives, the page must still open
+    setTimeout(() => { if (!window.introReady) { document.documentElement.classList.remove('intro-on'); document.querySelector('[data-intro]').remove(); } }, 8000);
+  })();
+</script>

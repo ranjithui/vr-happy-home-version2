@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, places, u } from '../data/site.js';
+const p = [
+  ['Kovai Kutralam Falls', 'Also known as Siruvani Falls. A forest waterfall and a favourite weekend outing for families.'],
+  ['Velliangiri Mountains', 'Seven hills in the Nilgiri Biosphere Reserve, held sacred to Shiva and climbed by pilgrims.'],
+  ['Gedee Car Museum', 'Rare and vintage cars from the collection begun by the Coimbatore inventor G. D. Naidu.'],
+];
+---
+<Base title="Nearby attractions" description="Temples, hills, waterfalls and a vintage car museum to visit from VR Happy Homes, Coimbatore."><header class="page-head"><div class="wrap"><h1>Out from Coimbatore</h1><p class="intro">Coimbatore is a textile, engineering and university city with the Western Ghats at its edge. These are the places our guests ask about most.</p></div></header>
+  <div class="page wrap"><div class="places">{places.map(([h, id, t, alt]) => <div id={id}><img src={u(`/images/attractions/${id}.webp`)} alt={alt} width="696" height="464" /><h2>{h}</h2><p>{t}</p></div>)}{p.map(([h, t]) => <div><h2>{h}</h2><p>{t}</p></div>)}</div><p style="margin-top:3.5rem">Need directions or a plan for the day? Call us on <a class="link" href={`tel:${site.tel}`}>{site.phone}</a>.</p></div></Base>

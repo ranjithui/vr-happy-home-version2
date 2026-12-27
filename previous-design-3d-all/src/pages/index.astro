@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import StayBar from '../components/StayBar.astro';
+import RoomCards from '../components/RoomCards.astro';
+import Walk from '../components/Walk.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { u, reviews, places, site } from '../data/site.js';
+const amen = [['wifi', 'Wi-Fi'], ['car', 'Parking'], ['shield-check', '24/7 Security'], ['brush-cleaning', 'Housekeeping'], ['zap', 'Power Backup'], ['droplets', 'Hot & Cold Water'], ['lift', 'Lift'], ['tv', 'Television']];
+const good = [['sofa', 'Fully Furnished Stays'], ['bed-double', 'Spacious & Clean Rooms'], ['users', 'Ideal for Families & Groups'], ['map-pin', 'Convenient City Location']];
+const said = [reviews[2], ...reviews.filter((r) => r !== reviews[2])];
+---
+<Base over description="Family-run, fully furnished rooms and 2BHK apartments near Ramanathapuram junction, Coimbatore. From ₹1,200 a night, with lift, parking, generator backup and check-in at any hour.">
+  <section class="hero">
+    <div class="hero-film">
+      <video data-hero muted loop playsinline preload="metadata" poster={u('/videos/hero/hero-poster.webp')} aria-label="A look through the rooms, apartments and building at VR Happy Homes">
+        <source src={u('/videos/hero/hero-mobile.mp4')} type="video/mp4" media="(max-width: 700px)" />
+        <source src={u('/videos/hero/hero-desktop.mp4')} type="video/mp4" />
+      </video>
+    </div>
+    <button class="vid-toggle" type="button" data-vid>Pause video</button>
+    <div class="hero-copy wrap">
+      <p class="eyebrow">Service apartments in Coimbatore</p>
+      <h1><span lang="ta">வாங்க,</span><span>come in.</span></h1>
+      <p class="hero-text">Comfortable, fully furnished stays for families, professionals and long-term visitors in Coimbatore.</p>
+      <div class="hero-act"><a class="btn btn-gold" href={u('/book/')}>Book Your Stay <Icon name="arrow-right" size={18} /></a><button class="btn btn-ghost" type="button" data-watch><Icon name="play" size={18} />Watch Video</button></div>
+      <ul class="trust"><li><Icon name="calendar-check" size={19} />Since 2014</li><li><Icon name="map-pin" size={19} />Ramanathapuram, Coimbatore</li><li><Icon name="users" size={19} />Family Friendly</li></ul>
+    </div>
+  </section>
+  <StayBar />
+
+  <section class="stays wrap">
+    <div class="sec-head"><div><p class="eyebrow">Our stays</p><h2>Choose Your Stay</h2></div><a class="more" href={u('/rooms/')}>View All Stays <Icon name="arrow-right" size={18} /></a></div>
+    <div class="stage" data-stage role="group" aria-label="Rooms and apartments">
+      <RoomCards />
+      <div class="stage-nav"><button type="button" data-sprev aria-label="Previous room"><Icon name="chevron-left" size={22} /></button><div class="stage-tabs"></div><button type="button" data-snext aria-label="Next room"><Icon name="chevron-right" size={22} /></button></div>
+    </div>
+  </section>
+
+  <Walk />
+
+  <section class="house wrap">
+    <div class="house-copy">
+      <p class="eyebrow">Why VR Happy Homes</p>
+      <h2>Run by a Family<br />Since 2014</h2>
+      <p>We opened with one idea: look after people the way you would at home. You get a clean, furnished place that is safe for the whole family, and someone on call when you need them.</p>
+      <a class="btn" href={u('/about/')}>Know More About Us <Icon name="arrow-right" size={18} /></a>
+    </div>
+    <div class="layers" data-tilt>
+      <Photo id="standard-living" class="house-photo" sizes="(max-width: 900px) 92vw, 52vw" />
+      <Photo id="standard-kitchen" class="house-inset" sizes="(max-width: 900px) 40vw, 20vw" />
+    </div>
+    <ul class="good">{good.map(([i, t]) => <li><Icon name={i} size={30} />{t}</li>)}</ul>
+  </section>
+
+  <section class="band"><div class="wrap band-in">
+    <div><h2>Our Amenities</h2><p>Everything you need for a comfortable and convenient stay.</p><a class="link" href={u('/amenities/')}>See all amenities</a></div>
+    <ul>{amen.map(([i, t]) => <li><Icon name={i} size={30} />{t}</li>)}</ul>
+  </div></section>
+
+  <section class="around wrap">
+    <div>
+      <div class="sec-head"><div><p class="eyebrow">Explore Coimbatore</p><h2>Nearby Attractions</h2></div><a class="more" href={u('/nearby/')}>View All Attractions <Icon name="arrow-right" size={18} /></a></div>
+      <ul class="sights">{places.map(([t, id, , alt]) => <li><a href={u(`/nearby/#${id}`)}><img src={u(`/images/attractions/${id}.webp`)} alt={alt} width="696" height="464" loading="lazy" /><span>{t}</span></a></li>)}</ul>
+    </div>
+    <div class="says" data-reviews role="group" aria-labelledby="says-h">
+      <h2 class="eyebrow" id="says-h">Guest experiences</h2>
+      <Icon name="quote" size={34} class="qm" />
+      <div class="says-list" aria-live="polite">{said.map(([t, n], i) => <blockquote class={i ? '' : 'on'}><p>{t}</p><footer>{n}</footer></blockquote>)}</div>
+      <div class="says-nav"><a class="link" href={u('/reviews/')}>All reviews</a><span data-at>1 of {said.length}</span><button type="button" data-rprev aria-label="Previous review"><Icon name="chevron-left" size={20} /></button><button type="button" data-rnext aria-label="Next review"><Icon name="chevron-right" size={20} /></button></div>
+    </div>
+  </section>
+
+  <section class="find" id="location"><div class="wrap find-in">
+    <div class="find-copy"><h2>Find Us in Coimbatore</h2>
+      <ul><li><Icon name="map-pin" size={20} />{site.address}</li><li><Icon name="phone" size={20} /><a href={`tel:${site.tel}`}>{site.phone}</a></li><li><Icon name="mail" size={20} /><a href={`mailto:${site.email}`}>{site.email}</a></li></ul>
+      <a class="btn" href={site.directions} target="_blank" rel="noopener">Get Directions <Icon name="arrow-right" size={18} /></a></div>
+    <iframe src={site.mapEmbed} title="Map showing VR Happy Homes in Ramanathapuram, Coimbatore" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <ul class="far"><li><Icon name="plane" /><span><b>10 km</b>Coimbatore Airport</span></li><li><Icon name="train-front" /><span><b>Within 5 km</b>Coimbatore Railway Station</span></li><li><Icon name="map-pin" /><span><b>Near</b>Ramanathapuram Junction</span></li></ul>
+  </div></section>
+
+  <dialog class="film" data-film aria-label="VR Happy Homes film">
+    <button type="button" data-film-close>Close</button>
+    <video data-src={u('/videos/hero/hero-desktop.mp4')} controls muted loop playsinline preload="none"></video>
+  </dialog>
+</Base>

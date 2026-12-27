@@ -1,0 +1,13 @@
+---
+import { img } from '../data/alts.js';
+import { u } from '../data/site.js';
+const { id, sizes = '100vw', eager = false, portrait = false, class: cls, alt } = Astro.props;
+const m = img[id];
+if (!m) throw new Error('Unknown photo ' + id);
+const b = u(`/images/${m.folder}/${id}`);
+---
+<picture class={cls}>
+  {portrait && <source media="(max-width: 700px)" srcset={`${b}-portrait.webp`} width="960" height="1200" />}
+  <img src={`${b}-960.webp`} srcset={`${b}-480.webp 480w, ${b}-960.webp 960w, ${b}-1920.webp 1920w`} sizes={sizes}
+    alt={alt ?? m.alt} width="1920" height="1280" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+</picture>

@@ -1,0 +1,37 @@
+---
+/** A scroll-driven walk past real photographs. Plain photo strip by default; becomes a 3D scene when the browser can and the visitor allows motion. */
+import { img } from '../data/alts.js';
+import { u } from '../data/site.js';
+import Icon from './Icon.astro';
+const stops = [
+  ['exterior', 'The building', 'VeeAar Complex on Nanjundapuram Road, close to Ramanathapuram junction.'],
+  ['reception', 'Reception', 'Check in at any hour, day or night.'],
+  ['deluxe-living', 'Living room', 'Sofas to sit back in, and a table where the family can eat together.'],
+  ['deluxe-kitchen', 'Kitchen', 'Hob, chimney hood, microwave and fridge, as in the 2BHK Deluxe.'],
+  ['deluxe-bedroom', 'Bedroom', 'A double cot, with a single beside it for one more.'],
+  ['deluxe-bedroom-balcony', 'Through to the balcony', 'Two chairs, a wardrobe, a TV and a door to the open air.'],
+];
+const path = (id, s) => u(`/images/${img[id].folder}/${id}-${s}.webp`);
+---
+<section class="walk" data-walk aria-labelledby="walk-h">
+  <div class="walk-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="walk-head"><h2 id="walk-h">Walk through the house</h2><a class="link" href="#after-walk">Skip the walk</a></div>
+    <ol class="walk-list">
+      {stops.map(([id, t, d], i) => (
+        <li class={i ? '' : 'on'} data-wide={path(id, 1920)} data-tall={path(id, 'portrait')}>
+          <img src={path(id, 960)} alt={img[id].alt} width="960" height="640" loading="lazy" />
+          <div><h3>{t}</h3><p>{d}</p></div>
+        </li>))}
+    </ol>
+    <nav class="walk-nav" aria-label="Stops on the walk">{stops.map(([, t], i) => <button type="button" aria-current={i ? undefined : 'step'}><span>{t}</span></button>)}</nav>
+    <a class="btn btn-gold walk-all" href={u('/gallery/')}>See All Photos <Icon name="arrow-right" size={18} /></a>
+  </div>
+</section>
+<div id="after-walk"></div>
+<script is:inline>
+  // Decide before first paint, so the page height does not jump later.
+  (() => { const w = document.querySelector('[data-walk]'), c = document.createElement('canvas');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData && c.getContext('webgl2')) w.classList.add('live');
+    else w.querySelector('.walk-list').tabIndex = 0; })();
+</script>

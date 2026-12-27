@@ -1,0 +1,32 @@
+---
+import { rooms, u, inr } from '../data/site.js';
+import Photo from './Photo.astro';
+import Cots from './Cots.astro';
+---
+<section class="finder wrap" data-finder>
+  <div class="finder-head">
+    <h2>How many of you are coming?</h2>
+    <div class="stepper" role="group" aria-label="Number of guests">
+      <button type="button" data-step="-1" aria-label="One guest fewer">−</button>
+      <output data-count aria-live="polite">2</output>
+      <button type="button" data-step="1" aria-label="One guest more">+</button>
+    </div>
+    <p data-note aria-live="polite">Every room fits two. Rooms are priced per night, not per person.</p>
+  </div>
+  <div class="finder-body">
+    <ul class="roomlist">
+      {rooms.map((r, i) => (
+        <li data-guests={r.guests} class={i === 0 ? 'on' : ''}>
+          <a href={u(`/rooms/${r.slug}/`)}>
+            <span class="rl-cots"><Cots cots={r.cots} /></span>
+            <span class="rl-name">{r.name}<small>{r.size} sq ft, up to {r.guests} guests</small></span>
+            <span class="rl-price">{inr(r.price)}<small>per night</small></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="finder-photos" aria-hidden="true">
+      {rooms.map((r, i) => <Photo id={r.lead} class={i === 0 ? 'on' : ''} sizes="(max-width: 900px) 1px, 46vw" alt="" />)}
+    </div>
+  </div>
+</section>

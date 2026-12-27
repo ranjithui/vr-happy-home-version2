@@ -1,0 +1,20 @@
+---
+import { rooms, u, inr } from '../data/site.js';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+const { skip } = Astro.props;
+const order = ['2bhk-standard', 'single-room-with-4-cots', 'single-room-with-3-cots', '2bhk-deluxe', 'single-room-with-2-cots'];
+const list = order.map((s) => rooms.find((r) => r.slug === s)).filter((r) => r.slug !== skip);
+---
+<ul class:list={['cards', { four: list.length === 4 }]}>
+  {list.map((r) => (
+    <li class="card">
+      <div class="card-photo"><Photo id={r.card ?? r.lead} sizes="(max-width: 700px) 78vw, (max-width: 1200px) 320px, 20vw" /><span class="tag">{r.cots[0] === 'd' ? '2BHK' : 'Room'}</span></div>
+      <div class="card-body">
+        <h3><a href={u(`/rooms/${r.slug}/`)}>{r.name}</a></h3>
+        <p class="meta"><span><Icon name="scaling" size={17} />{r.size.toLocaleString('en-IN')} sq ft</span><span><Icon name="users" size={17} />{r.guests} guests</span></p>
+        <p class="card-price"><b>{inr(r.price)}</b> / night</p>
+        <div class="card-foot"><a class="link" href={u(`/book/?room=${r.slug}`)} aria-label={`Enquire about ${r.name}`}>Enquire</a><span class="go"><Icon name="arrow-right" size={18} /></span></div>
+      </div>
+    </li>))}
+</ul>

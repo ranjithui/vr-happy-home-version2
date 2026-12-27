@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Enquiry from '../components/Enquiry.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Contact" description="Call, message or visit VR Happy Homes in VeeAar Complex, Nanjundapuram Road, Ramanathapuram, Coimbatore.">
+  <div class="page wrap"><h1>Talk to us</h1>
+    <div class="form-grid"><Enquiry kind="contact" />
+      <div class="panel"><p class="price"><a href={`tel:${site.tel}`}>{site.phone}</a></p><p><a href={`mailto:${site.email}`}>{site.email}</a></p><p>{site.address}</p><a class="btn" href={site.directions} target="_blank" rel="noopener">Get directions</a></div></div></div>
+  <iframe src={site.mapEmbed} style="width:100%;height:30rem;border:0" title="Map showing VR Happy Homes" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</Base>

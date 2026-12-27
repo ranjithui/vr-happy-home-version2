@@ -1,0 +1,12 @@
+---
+import { u } from '../data/site.js';
+import Icon from './Icon.astro';
+---
+<div class="staybar-wrap">
+  <form class="staybar" action={u('/book/')} method="get" data-dates aria-label="Check availability">
+    <label><Icon name="calendar-days" /><span>Check In</span><input type="date" name="in" required /></label>
+    <label><Icon name="calendar-days" /><span>Check Out</span><input type="date" name="out" required /></label>
+    <label><Icon name="user-round" /><span>Guests</span><select name="guests">{Array.from({ length: 12 }, (_, i) => <option value={i + 1} selected={i === 1}>{i + 1} {i ? 'Guests' : 'Guest'}</option>)}</select></label>
+    <button class="btn">Check Availability <Icon name="arrow-right" size={18} /></button>
+  </form>
+</div>

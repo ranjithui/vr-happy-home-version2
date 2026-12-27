@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Walk from '../components/Walk.astro';
+import Enquiry from '../components/Enquiry.astro';
+const stops = [
+  ['veda-entrance', 'The entrance', 'Glass doors under the hall’s name in gold letters.'],
+  ['veda-hall', 'The hall', 'An open floor with windows along one side, ready for your own decorator.'],
+  ['veda-seating', 'Seating', 'Chairs in rows either side of an aisle, for up to 200 seated guests.'],
+  ['veda-stage', 'The stage', 'A raised stage with a red curtain, in view of the whole room.'],
+  ['veda-dining', 'The dining hall', 'A separate room with long tables, so the meal has its own space.'],
+];
+---
+<Base title="Veda Banquet Hall" description="Veda Banquet Hall in Ramanathapuram, Coimbatore seats 200 guests, or 300 floating, with parking for 30 cars and rooms in the same complex." image="/images/amenities/veda-stage-1920.webp">
+  <Photo id="veda-stage" class="room-hero" eager portrait />
+  <div class="wrap"><div class="room-top">
+    <div><h1>Veda Banquet Hall</h1><p class="intro">A bright hall with a curtained stage and a separate dining hall, in the same complex as our rooms. Family can come straight from the function to their beds.</p><p>Bring your own decorator and caterer, or ask us about catering. Vegetarian and non-vegetarian food are both welcome.</p></div>
+    <div class="panel"><dl class="facts"><div><dt>Seated</dt><dd>200 guests</dd></div><div><dt>Floating</dt><dd>300 guests</dd></div><div><dt>Parking</dt><dd>30 cars and 50 bikes, with valet</dd></div><div><dt>Food</dt><dd>Veg or non-veg, outside food allowed</dd></div><div><dt>Decor</dt><dd>Outside decorators allowed</dd></div></dl></div>
+  </div>
+  </div>
+  <Walk title="Walk through the hall" stops={stops} cta={['Ask About a Date', '#enquire']} />
+  <div class="wrap"><div class="page" id="enquire" style="max-width:52rem"><h2 style="margin-bottom:1.8rem">Ask about a date</h2>
+    <Enquiry kind="event">
+      <label class="full">Event<select name="event">{['Wedding or reception', 'Engagement', 'Birthday', 'Meeting or conference', 'Something else'].map((x) => <option>{x}</option>)}</select></label>
+      <label>Date<input type="date" name="date" required /></label><label>Guests<input type="number" name="guests" min="1" max="300" value="100" /></label>
+    </Enquiry></div></div>
+</Base>

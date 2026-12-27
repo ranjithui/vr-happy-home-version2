@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import StayBar from '../components/StayBar.astro';
+import RoomFinder from '../components/RoomFinder.astro';
+import Photo from '../components/Photo.astro';
+import { u, amenities, reviews, site } from '../data/site.js';
+---
+<Base over description="Family-run, fully furnished rooms and 2BHK apartments near Ramanathapuram junction, Coimbatore. From ₹1,200 a night, with lift, parking, generator backup and check-in at any hour.">
+  <section class="hero">
+    <video data-hero muted loop playsinline preload="metadata" poster={u('/videos/hero/hero-poster.webp')} aria-label="A look through the rooms, apartments and building at VR Happy Homes">
+      <source src={u('/videos/hero/hero-mobile.mp4')} type="video/mp4" media="(max-width: 700px)" />
+      <source src={u('/videos/hero/hero-desktop.mp4')} type="video/mp4" />
+    </video>
+    <button class="vid-toggle" type="button" data-vid>Pause video</button>
+    <div class="hero-copy">
+      <h1><span lang="ta">வாங்க,</span><span>come in.</span></h1>
+      <p><em>Vaanga</em> is how a home in Coimbatore welcomes you at the door. VR Happy Homes is a family-run house of furnished rooms and apartments, close to Ramanathapuram junction.</p>
+    </div>
+    <StayBar />
+  </section>
+  <RoomFinder />
+  <section class="house"><div class="house-in">
+    <Photo id="deluxe-living" class="house-photo" sizes="(max-width: 900px) 100vw, 58vw" />
+    <div class="house-copy">
+      <h2>Run by a family since 2014</h2>
+      <p>We opened with one idea: look after people the way you would at home. You get a clean, furnished place that is safe for the whole family, and someone on call when you need them.</p>
+      <p>The 2BHK apartments have a living room, a dining table and a kitchen, so a week here feels like living here.</p>
+      <dl class="facts">
+        <div><dt>Railway station</dt><dd>Within 5 km, about 10 minutes</dd></div>
+        <div><dt>Airport</dt><dd>10 km, about 20 minutes</dd></div>
+        <div><dt>Check-in</dt><dd>Any hour, day or night</dd></div>
+      </dl>
+      <a class="link" href={u('/about/')}>More about the house</a>
+    </div>
+  </div></section>
+  <section class="pair wrap">
+    <article>
+      <Photo id="standard-kitchen" sizes="(max-width: 900px) 92vw, 40vw" />
+      <h2>Staying a month or more?</h2>
+      <p>Take a room or a full apartment for one to five months. Tell us your dates and we will reply with a monthly rate.</p>
+      <a class="link" href={u('/long-stays/')}>Ask about a long stay</a>
+    </article>
+    <article>
+      <Photo id="veda-stage" sizes="(max-width: 900px) 92vw, 54vw" />
+      <h2>A wedding downstairs, beds upstairs</h2>
+      <p>Veda Banquet Hall is in the same complex. It seats 200, and your guests can walk back to their rooms when the evening ends.</p>
+      <a class="link" href={u('/veda-banquet-hall/')}>See Veda Banquet Hall</a>
+    </article>
+  </section>
+  <section class="amen"><div class="wrap">
+    <h2>What you will find here</h2>
+    <div class="amen-cols">{Object.entries(amenities).map(([h, l]) => <div><h3>{h}</h3><ul>{l.map((x) => <li>{x}</li>)}</ul></div>)}</div>
+  </div></section>
+  <section class="says wrap">
+    <blockquote class="says-main"><p>{reviews[2][0]}</p><footer>{reviews[2][1]}</footer></blockquote>
+    <div class="says-side">{[reviews[1], reviews[5]].map(([t, n]) => <blockquote><p>{t}</p><footer>{n}</footer></blockquote>)}<a class="link" href={u('/reviews/')}>Read all guest reviews</a></div>
+  </section>
+  <section class="find">
+    <div class="find-copy"><h2>Find the house</h2><p>{site.address}</p><p>Look for VeeAar Complex on Nanjundapuram Road, close to Ramanathapuram junction.</p>
+      <div class="actions"><a class="btn" href={site.directions} target="_blank" rel="noopener">Get directions</a><a class="link" href={u('/nearby/')}>What is nearby</a></div></div>
+    <iframe src={site.mapEmbed} title="Map showing VR Happy Homes in Ramanathapuram, Coimbatore" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</Base>

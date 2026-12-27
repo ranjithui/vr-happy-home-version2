@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Shots from '../components/Shots.astro';
+const g = (group, ids) => ids.map((id) => ({ id, group }));
+const items = [
+  ...g('apartments', ['standard-bedroom', 'deluxe-living', 'deluxe-bedroom', 'standard-living', 'deluxe-kitchen', 'deluxe-bedroom-ac', 'standard-second-bedroom', 'standard-kitchen', 'deluxe-dining', 'deluxe-bedroom-balcony', 'standard-dining', 'deluxe-second-bedroom']),
+  ...g('singles', ['four-cots', 'three-cots', 'two-cots', 'three-cots-sofa', 'four-cots-entrance', 'four-cots-printed', 'two-cots-seating', 'two-cots-entrance']),
+  ...g('building', ['exterior', 'reception', 'exterior-street']), ...g('hall', ['veda-stage', 'veda-hall', 'veda-dining', 'veda-seating', 'veda-entrance']),
+];
+---
+<Base title="Gallery" description="Photographs of the real rooms, apartments, building and banquet hall at VR Happy Homes, Coimbatore.">
+  <div class="page wrap"><h1>See the house</h1><p class="intro">Every photograph here was taken at VR Happy Homes. Light and colour have been corrected. Nothing has been added.</p>
+    <div class="filters" role="group" aria-label="Show">{[['all', 'Everything'], ['apartments', '2BHK apartments'], ['singles', 'Single rooms'], ['building', 'The building'], ['hall', 'Banquet hall']].map(([k, t], i) => <button type="button" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+    <Shots items={items} /></div>
+</Base>

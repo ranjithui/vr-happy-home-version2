@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Cots from '../../components/Cots.astro';
+import Shots from '../../components/Shots.astro';
+import { rooms, u, inr } from '../../data/site.js';
+export const getStaticPaths = () => rooms.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+const { r } = Astro.props; const dbl = r.cots[0] === 'd';
+---
+<Base title={r.name} description={`${r.name} in Coimbatore: ${r.size} sq ft, up to ${r.guests} guests, ${inr(r.price)} a night. ${r.line}`} image={`/images/rooms/${r.lead}-1920.webp`}>
+  <Photo id={r.lead} class="room-hero" eager portrait />
+  <div class="wrap">
+    <div class="room-top">
+      <div><h1>{r.name}</h1><p class="intro">{r.text}</p><p class="soft">The photographs show our actual rooms. Layout and furnishings vary a little from room to room, so tell us if something matters to you.</p></div>
+      <div class="panel">
+        <p class="price">{inr(r.price)} <small>per night</small></p><Cots cots={r.cots} />
+        <dl class="facts">
+          <div><dt>Cots</dt><dd>{r.cots.length} {dbl ? 'double' : 'single'}</dd></div><div><dt>Guests</dt><dd>Up to {r.guests}</dd></div><div><dt>Size</dt><dd>{r.size} sq ft</dd></div><div><dt>Bathrooms</dt><dd>{r.baths}</dd></div>{dbl && <div><dt>Kitchen</dt><dd>Yes, with fridge</dd></div>}<div><dt>Wifi</dt><dd>Free, on request</dd></div>
+        </dl>
+        <a class="btn" href={u(`/book/?room=${r.slug}`)}>Book this room</a>
+      </div>
+    </div>
+    <Shots items={r.photos.map((id) => ({ id }))} />
+  </div>
+  <section class="page wrap" style="padding-bottom:var(--gap)">
+    <h2>Other rooms</h2>
+    <ul class="roomlist" style="margin-top:1.5rem">{rooms.filter((x) => x !== r).map((x) => <li><a href={u(`/rooms/${x.slug}/`)}><span class="rl-cots"><Cots cots={x.cots} /></span><span class="rl-name">{x.name}<small>{x.size} sq ft, up to {x.guests} guests</small></span><span class="rl-price">{inr(x.price)}<small>per night</small></span></a></li>)}</ul>
+  </section>
+</Base>

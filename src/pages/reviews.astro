@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { reviews } from '../data/site.js';
+---
+<Base title="Guest reviews" description="What guests say about staying at VR Happy Homes, Coimbatore."><header class="page-head"><div class="wrap"><h1>What guests say</h1><p class="intro">In their own words, unedited.</p></div></header>
+  <div class="page wrap"><div class="masonry">{reviews.map(([t, n]) => <blockquote><p>{t}</p><footer>{n}</footer></blockquote>)}</div></div></Base>

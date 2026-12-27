@@ -1,0 +1,64 @@
+---
+import '@fontsource/tiro-tamil/latin.css';
+import '@fontsource/tiro-tamil/tamil.css';
+import '@fontsource-variable/anek-latin/wght.css';
+import '../styles/site.css';
+import { site, nav, u, rooms } from '../data/site.js';
+const { title, description, over = false, image = '/images/rooms/standard-living-1920.webp' } = Astro.props;
+const full = title ? `${title} | VR Happy Homes, Coimbatore` : 'VR Happy Homes | Family-run serviced apartments in Coimbatore';
+const url = new URL(Astro.url.pathname, Astro.site);
+const here = Astro.url.pathname;
+const ld = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: site.name, url: new URL(u('/'), Astro.site).href, telephone: site.tel, email: site.email, foundingDate: '2014',
+  image: new URL(u(image), Astro.site).href, priceRange: `₹${rooms[0].price}–₹${rooms.at(-1).price}`,
+  address: { '@type': 'PostalAddress', streetAddress: 'VeeAar Complex, Nanjundapuram Rd, Ramanathapuram', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', postalCode: '641045', addressCountry: 'IN' },
+  geo: { '@type': 'GeoCoordinates', latitude: 10.9907607, longitude: 76.9992172 }, sameAs: [site.instagram, site.facebook] };
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href={u('/images/logo.png')} />
+    <meta name="theme-color" content="#4a0f1a" />
+    <meta property="og:type" content="website" /><meta property="og:title" content={full} />
+    <meta property="og:description" content={description} /><meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(u(image), Astro.site)} /><meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={['top', { over }]}>
+      <a class="brand" href={u('/')}><img src={u('/images/logo.png')} alt="" width="150" height="155" /><span>VR Happy Homes</span></a>
+      <nav aria-label="Main">{nav.map(([t, p]) => <a href={u(p)} aria-current={here.startsWith(u(p)) ? 'page' : undefined}>{t}</a>)}</nav>
+      <a class="btn btn-top" href={u('/book/')}>Book a stay</a>
+      <button class="menu-btn" type="button" data-menu aria-haspopup="dialog">Menu</button>
+    </header>
+    <dialog class="menu" data-menu-dialog aria-label="Menu">
+      <button type="button" data-close>Close</button>
+      <nav aria-label="Mobile">{nav.map(([t, p]) => <a href={u(p)}>{t}</a>)}<a href={u('/reviews/')}>Reviews</a><a href={u('/nearby/')}>Nearby</a></nav>
+      <a class="btn btn-light" href={u('/book/')}>Book a stay</a>
+    </dialog>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div class="foot-lead">
+          <p class="foot-word" lang="ta">வாங்க</p>
+          <p>Call or message to book, or to ask us anything first.</p>
+          <a class="foot-tel" href={`tel:${site.tel}`}>{site.phone}</a>
+        </div>
+        <address>{site.address}<br /><a href={site.directions} target="_blank" rel="noopener">Get directions</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></address>
+        <ul>{rooms.map((r) => <li><a href={u(`/rooms/${r.slug}/`)}>{r.name}</a></li>)}</ul>
+        <ul>
+          <li><a href={u('/long-stays/')}>Long stays</a></li><li><a href={u('/nearby/')}>Nearby attractions</a></li><li><a href={u('/reviews/')}>Reviews</a></li>
+          <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="wrap foot-legal"><span>© {new Date().getFullYear()} VR Happy Homes</span><a href={u('/cancellation-policy/')}>Cancellation and refunds</a><a href={u('/terms/')}>Terms</a><a href={u('/privacy/')}>Privacy</a></div>
+    </footer>
+    <aside aria-label="WhatsApp"><a class="wa" href={`https://wa.me/${site.wa}?text=${encodeURIComponent('Hi, I am looking for a stay at VR Happy Homes.')}`} target="_blank" rel="noopener">WhatsApp us</a></aside>
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>

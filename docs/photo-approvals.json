@@ -1,0 +1,150 @@
+{
+ "deluxe-bedroom": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-living": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-dining": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-kitchen": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-bedroom-window": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-bedroom-chairs": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-bedroom-balcony": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-bedroom-ac": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "deluxe-second-bedroom": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-bedroom": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-bedroom-wardrobe": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-living": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-dining": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-second-bedroom": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-second-bedroom-window": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-second-bedroom-tv": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "standard-kitchen": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "four-cots": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "four-cots-entrance": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "four-cots-printed": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "four-cots-seating": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "three-cots": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "three-cots-sofa": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "three-cots-desk": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "three-cots-striped": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "two-cots": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "two-cots-entrance": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "two-cots-tv": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "two-cots-seating": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "exterior": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "exterior-street": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "reception": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "veda-stage": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "veda-hall": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "veda-dining": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "veda-seating": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ },
+ "veda-entrance": {
+  "status": "Approved",
+  "date": "2026-12-27"
+ }
+}

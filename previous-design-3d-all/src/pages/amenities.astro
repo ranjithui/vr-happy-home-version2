@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { amenities, u } from '../data/site.js';
+const more = [
+  ['Security through the night', 'Watchmen at night, attendants on call and security cameras around the building.'],
+  ['Kitchens you can cook in', 'Some rooms and the 2BHK apartments have a working kitchen with a stove and refrigerator.'],
+  ['Parking under the building', 'Guests have dedicated underground parking, with overflow parking nearby. The lift runs from there to the third floor.'],
+  ['Meals', 'We can arrange limited catering if you tell us in advance.'],
+  ['Yoga and badminton', 'Ask for a voucher during your stay. Both are close by.'],
+  ['VR Fun Run', 'A children’s play area downstairs. Our young guests get heavily discounted tickets.'],
+];
+---
+<Base title="Amenities" description="Lift, underground parking, generator backup, round-the-clock security, kitchens, wifi and a children’s play area at VR Happy Homes, Coimbatore.">
+  <header class="page-head"><div class="wrap"><h1>Everything the house has</h1><p class="intro">Practical things that make a stay easy, and that work at any hour.</p></div></header>
+  <div class="page wrap">
+    <div class="stack"><div class="cols2"><Photo id="reception" eager sizes="(max-width: 900px) 92vw, 46vw" /><Photo id="deluxe-kitchen" sizes="(max-width: 900px) 92vw, 46vw" /></div>
+    <div class="places">{more.map(([h, t]) => <div><h2>{h}</h2><p>{t}</p></div>)}</div></div></div>
+  <section class="amen"><div class="wrap"><h2>The full list</h2><div class="amen-cols">{Object.entries(amenities).map(([h, l]) => <div><h3>{h}</h3><ul>{l.map((x) => <li>{x}</li>)}</ul></div>)}</div><div class="actions"><a class="btn" href={u('/book/')}>Book a stay</a></div></div></section>
+</Base>

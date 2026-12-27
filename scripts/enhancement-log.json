@@ -1,0 +1,206 @@
+{
+ "deluxe-bedroom": {
+  "perspective": [
+   4.0,
+   -7.0,
+   0.922
+  ],
+  "wb_rgb": [
+   1.042,
+   0.981,
+   0.989
+  ],
+  "gamma": 1.1,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-living": {
+  "perspective": [
+   4.2,
+   -7.6,
+   0.921
+  ],
+  "wb_rgb": [
+   1.034,
+   0.96,
+   0.957
+  ],
+  "gamma": 0.89,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-dining": {
+  "perspective": [
+   4.5,
+   -7.0,
+   0.911
+  ],
+  "wb_rgb": [
+   1.084,
+   0.962,
+   0.975
+  ],
+  "gamma": 1.1,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-kitchen": {
+  "perspective": [
+   2.2,
+   -10.0,
+   0.932
+  ],
+  "wb_rgb": [
+   0.995,
+   0.987,
+   0.966
+  ],
+  "gamma": 1.45,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-bedroom-window": {
+  "perspective": [
+   2.5,
+   -7.4,
+   0.936
+  ],
+  "wb_rgb": [
+   1.026,
+   0.955,
+   0.969
+  ],
+  "gamma": 1.45,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-bedroom-chairs": {
+  "perspective": [
+   0.3,
+   -11.6,
+   0.948
+  ],
+  "wb_rgb": [
+   1.02,
+   0.964,
+   0.965
+  ],
+  "gamma": 1.45,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-bedroom-balcony": {
+  "perspective": [
+   -4.5,
+   -11.0,
+   0.928
+  ],
+  "wb_rgb": [
+   1.029,
+   0.958,
+   0.964
+  ],
+  "gamma": 1.45,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-bedroom-ac": {
+  "perspective": [
+   -2.0,
+   -9.6,
+   0.934
+  ],
+  "wb_rgb": [
+   1.048,
+   0.978,
+   0.985
+  ],
+  "gamma": 1.1,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "deluxe-second-bedroom": {
+  "perspective": [
+   -3.4,
+   -9.6,
+   0.924
+  ],
+  "wb_rgb": [
+   0.988,
+   0.997,
+   1.047
+  ],
+  "gamma": 1.1,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "standard-bedroom": {
+  "perspective": [
+   -1.6,
+   -11.2,
+   0.939
+  ],
+  "wb_rgb": [
+   1.037,
+   0.984,
+   0.982
+  ],
+  "gamma": 0.7,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "standard-bedroom-wardrobe": {
+  "perspective": [
+   0.1,
+   -10.2,
+   0.952
+  ],
+  "wb_rgb": [
+   1.038,
+   0.97,
+   0.943
+  ],
+  "gamma": 0.72,
+  "size": [
+   2400,
+   1600
+  ]
+ },
+ "standard-living": {
+  "perspective": [
+   1.1,
+   -7.4,
+   0.947
+  ],
+  "wb_rgb": [
+   1.06,
+   0.975,
+   0.971
+  ],
+  "gamma": 1.1,
+  "size": [
+   2400,
+   1600
+  ]
+ }
+}

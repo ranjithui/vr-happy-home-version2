@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site.js';
+const { kind } = Astro.props;
+---
+<form data-enquiry={kind} data-dates={kind === 'stay' ? '' : undefined} data-wa={site.wa} data-email={site.email} novalidate>
+  <div class="fields">
+    <slot />
+    <label>Your name<input name="name" autocomplete="name" /></label>
+    <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" /></label>
+    <label class="full">Anything we should know?<textarea name="note"></textarea></label>
+    <p class="err" role="alert"></p>
+    <div class="full actions" style="margin-top:0">
+      <button class="btn" value="whatsapp">Send on WhatsApp</button>
+      <button class="btn btn-light" value="email">Send by email</button>
+    </div>
+    <p class="full soft" role="status" data-sent></p>
+  </div>
+</form>

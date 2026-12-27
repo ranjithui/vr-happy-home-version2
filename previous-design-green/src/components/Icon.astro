@@ -1,0 +1,13 @@
+---
+/** Line icons from Lucide, inlined at build time. The lift and the brand marks are drawn here because Lucide has none. */
+import { readFileSync } from 'node:fs';
+const { name, size = 24, class: cls } = Astro.props;
+const own = {
+  lift: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M7 13l1.2 1.6L9.4 13M14.6 10.6 15.8 9l1.2 1.6"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
+  facebook: '<path d="M17 3h-2.5A4.5 4.5 0 0 0 10 7.5V10H7v4h3v7h4v-7h3l1-4h-4V7.5a1 1 0 0 1 1-1h2z"/>',
+  whatsapp: '<path d="M3 21l1.7-4.6A9 9 0 1 1 8 19.8z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l.8-1.9-2.1-1-1 .9a5 5 0 0 1-2.2-2.2l.9-1-1-2.1z"/>',
+};
+const body = own[name] ?? readFileSync(`node_modules/lucide-static/icons/${name}.svg`, 'utf8').replace(/[\s\S]*?<svg[\s\S]*?>/, '').replace('</svg>', '');
+---
+<svg class:list={['icon', cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={body} />

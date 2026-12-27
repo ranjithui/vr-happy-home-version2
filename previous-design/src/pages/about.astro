@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { u } from '../data/site.js';
+---
+<Base title="About the house" description="VR Happy Homes is a family-run, fully furnished serviced apartment house in Ramanathapuram, Coimbatore, established in 2014." image="/images/gallery/exterior-1920.webp">
+  <div class="page wrap"><h1>A family house with room for guests</h1><p class="intro">VR Happy Homes has been run by the same idea since 2014: guests should feel comfortable, safe and secure.</p>
+    <Photo id="exterior" class="wide" eager />
+    <div class="stack">
+      <div class="cols2"><div><h2>In the middle of things</h2><p>We are in VeeAar Complex, very close to Ramanathapuram junction. The railway station is within 5 km and the airport is 10 km away. Grocery stores, bakeries, restaurants and spas are all close by.</p></div><div><h2>Set up for real life</h2><p>Many of our rooms have a lounge, a working kitchen, a flat-panel TV and hot water. If the power fails, generators take over. Your car goes in the basement.</p></div></div>
+      <div class="cols2"><Photo id="reception" sizes="(max-width: 900px) 92vw, 46vw" /><Photo id="four-cots" sizes="(max-width: 900px) 92vw, 46vw" /></div>
+      <div class="cols2"><div><h2>For children, and for you</h2><p>VR Fun Run, our own children’s play area, is downstairs. If you like to stay active, ask for a trial voucher for yoga or badminton.</p></div><div><h2>Come and stay</h2><p>One night or five months, two guests or the whole family.</p><div class="actions"><a class="btn" href={u('/book/')}>Book a stay</a><a class="link" href={u('/rooms/')}>See the rooms</a></div></div></div>
+    </div></div>
+</Base>

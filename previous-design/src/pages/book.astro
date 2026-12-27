@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Cots from '../components/Cots.astro';
+import { rooms, inr, site, u } from '../data/site.js';
+---
+<Base title="Book a stay" description="Request a room or apartment at VR Happy Homes, Coimbatore. Pick your dates and send the request on WhatsApp or by email.">
+  <div class="page wrap">
+    <h1>Book a stay</h1>
+    <p class="intro">Fill this in and send it to us on WhatsApp or by email. We check the room and reply to confirm. You pay nothing here.</p>
+    <div class="form-grid">
+      <Enquiry kind="stay">
+        <label>Check in<input type="date" name="in" required /></label><label>Check out<input type="date" name="out" required /></label>
+        <label>Guests<input type="number" name="guests" min="1" max="30" value="2" /></label><label>Number of rooms<select name="count">{[1, 2, 3, 4, 5].map((n) => <option>{n}</option>)}</select></label>
+        <fieldset class="full"><legend>Room</legend><div class="pick">{rooms.map((r, i) => <label><input type="radio" name="room" value={r.slug} checked={i === 0} /><Cots cots={r.cots} /><span><b>{r.name}</b><small>Up to {r.guests} guests, {r.size} sq ft</small></span><span>{inr(r.price)}</span></label>)}</div></fieldset>
+      </Enquiry>
+      <aside class="panel sum" aria-live="polite">
+        <h2 style="font-size:1.6rem">Your estimate</h2><p data-line></p><p class="total" data-total></p><p class="err" data-fit></p>
+        <p class="soft">Room rate only. We confirm availability and the final amount before you pay.</p>
+        <p><a class="link" href={u('/cancellation-policy/')}>Cancellation and refunds</a></p><p>Prefer to talk? <a class="link" href={`tel:${site.tel}`}>{site.phone}</a></p>
+      </aside>
+    </div>
+  </div>
+  <script type="application/json" data-rooms is:inline set:html={JSON.stringify(rooms.map(({ slug, name, price, guests }) => ({ slug, name, price, guests })))} />
+</Base>

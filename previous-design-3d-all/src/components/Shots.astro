@@ -1,0 +1,19 @@
+---
+import { img } from '../data/alts.js';
+import { u } from '../data/site.js';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+/** items: [{id, group?}]; mode: 'arc' or 'wall' for a 3D arrangement, otherwise a plain grid */
+const { items, mode } = Astro.props;
+---
+<div class="photos" data-photos={mode}>
+{mode === 'wall' && <div class="views" role="group" aria-label="View"><button type="button" data-view="wall" aria-pressed="true">Curved wall</button><button type="button" data-view="grid" aria-pressed="false">Grid</button></div>}
+<div class="shots">
+  {items.map(({ id, group }) => <button type="button" data-shot={u(`/images/${img[id].folder}/${id}-1920.webp`)} data-alt={img[id].alt} data-group={group}><Photo id={id} sizes="(max-width: 700px) 92vw, 46vw" /></button>)}
+</div>
+{mode && <div class="photos-nav"><button type="button" data-pprev aria-label={mode === 'arc' ? 'Previous photo' : 'Turn left'}><Icon name="chevron-left" size={22} /></button>{mode === 'arc' ? <p aria-live="polite"><span data-pcap></span><small data-pat></small></p> : <p>Drag the wall to look around</p>}<button type="button" data-pnext aria-label={mode === 'arc' ? 'Next photo' : 'Turn right'}><Icon name="chevron-right" size={22} /></button></div>}
+</div>
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+  <div class="bar"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-x>Close</button></div>
+  <figure><img alt="" /></figure><p aria-live="polite"></p>
+</dialog>

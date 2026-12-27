@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Enquiry from '../components/Enquiry.astro';
+import { rooms } from '../data/site.js';
+---
+<Base title="Long stays" description="Monthly serviced apartments and rooms in Coimbatore, furnished, for one to five months.">
+  <div class="page wrap">
+    <h1>Stay for a month, or five</h1>
+    <p class="intro">Move in with a suitcase. The furniture, kitchen, housekeeping and generator are already here.</p>
+    <Photo id="standard-living" class="wide" eager />
+    <div class="form-grid">
+      <div><h2 style="margin-bottom:1.8rem">Ask for a monthly rate</h2>
+      <Enquiry kind="month">
+        <label class="full">Room<select name="room">{rooms.map((r) => <option>{r.name}</option>)}</select></label>
+        <label>Moving in<input type="date" name="date" required /></label><label>Months<select name="months">{[1, 2, 3, 4, 5].map((n) => <option>{n}</option>)}</select></label>
+      </Enquiry></div>
+      <div class="panel"><h3>Good for</h3><p>Work postings and project teams, families between houses, and parents visiting students or patients in the city.</p><h3>In the 2BHK apartments</h3><p>A living hall, a kitchen with stove and refrigerator, two bathrooms and room to work at the dining table.</p></div>
+    </div>
+  </div>
+</Base>

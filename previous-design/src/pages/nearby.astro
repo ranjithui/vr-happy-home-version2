@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const p = [
+  ['Dhyanalinga Temple', 'A meditative space in the foothills of the Velliangiri Mountains, consecrated in 1999. It belongs to no single faith and asks for no ritual or prayer.'],
+  ['Adiyogi Shiva', 'The giant statue of Shiva as the first yogi, near the Dhyanalinga. The two are easy to see in one trip.'],
+  ['Marudhamalai Hill Temple', 'A 12th-century Murugan temple in the foothills of the Western Ghats. Ordinary weekdays are the calmest time to go.'],
+  ['Kovai Kutralam Falls', 'Also known as Siruvani Falls. A forest waterfall and a favourite weekend outing for families.'],
+  ['Velliangiri Mountains', 'Seven hills in the Nilgiri Biosphere Reserve, held sacred to Shiva and climbed by pilgrims.'],
+  ['Gedee Car Museum', 'Rare and vintage cars from the collection begun by the Coimbatore inventor G. D. Naidu.'],
+];
+---
+<Base title="Nearby attractions" description="Temples, hills, waterfalls and a vintage car museum to visit from VR Happy Homes, Coimbatore."><div class="page wrap"><h1>Out from Coimbatore</h1><p class="intro">Coimbatore is a textile, engineering and university city with the Western Ghats at its edge. These are the places our guests ask about most.</p><div class="places">{p.map(([h, t]) => <div><h2>{h}</h2><p>{t}</p></div>)}</div><p style="margin-top:3.5rem">Need directions or a plan for the day? Call us on <a class="link" href={`tel:${site.tel}`}>{site.phone}</a>.</p></div></Base>

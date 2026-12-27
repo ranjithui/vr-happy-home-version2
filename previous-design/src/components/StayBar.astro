@@ -1,0 +1,9 @@
+---
+import { u } from '../data/site.js';
+---
+<form class="staybar" action={u('/book/')} method="get" data-dates>
+  <label>Check in<input type="date" name="in" required /></label>
+  <label>Check out<input type="date" name="out" required /></label>
+  <label>Guests<select name="guests">{Array.from({ length: 12 }, (_, i) => <option value={i + 1} selected={i === 1}>{i + 1} {i ? 'guests' : 'guest'}</option>)}</select></label>
+  <button class="btn btn-light">Choose a room</button>
+</form>

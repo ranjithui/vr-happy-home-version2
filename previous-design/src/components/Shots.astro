@@ -1,0 +1,14 @@
+---
+import { img } from '../data/alts.js';
+import { u } from '../data/site.js';
+import Photo from './Photo.astro';
+/** items: [{id, group?}] */
+const { items } = Astro.props;
+---
+<div class="shots">
+  {items.map(({ id, group }) => <button type="button" data-shot={u(`/images/${img[id].folder}/${id}-1920.webp`)} data-alt={img[id].alt} data-group={group}><Photo id={id} sizes="(max-width: 700px) 92vw, 46vw" /></button>)}
+</div>
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+  <div class="bar"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-x>Close</button></div>
+  <figure><img alt="" /></figure><p aria-live="polite"></p>
+</dialog>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Cots from '../../components/Cots.astro';
+import { rooms, u, inr } from '../../data/site.js';
+---
+<Base title="Rooms and apartments" description="Three sizes of single room and two 2BHK serviced apartments in Ramanathapuram, Coimbatore. ₹1,200 to ₹4,000 a night.">
+  <header class="page-head"><div class="wrap"><h1>Rooms and apartments</h1><p class="intro">Five ways to stay, from two cots to a full apartment. Prices are per night for the whole room.</p></div></header>
+  <div class="page wrap">
+    <div class="rooms-full">{rooms.map((r, i) => (
+      <article>
+        <a href={u(`/rooms/${r.slug}/`)} tabindex="-1" aria-hidden="true"><Photo id={r.lead} eager={i === 0} sizes="(max-width: 900px) 92vw, 56vw" /></a>
+        <div><Cots cots={r.cots} /><h2>{r.name}</h2><p>{r.line} {r.size} sq ft, for up to {r.guests} guests.</p><p class="price">{inr(r.price)} <small>per night</small></p>
+          <div class="actions"><a class="btn" href={u(`/book/?room=${r.slug}`)}>Book this room</a><a class="link" href={u(`/rooms/${r.slug}/`)}>See photos of {r.name}</a></div></div>
+      </article>))}
+    </div>
+  </div>
+  <section class="pair wrap">
+    <article><Photo id="standard-kitchen" sizes="(max-width: 900px) 92vw, 46vw" /><h2>Staying a month or more?</h2><p>Take a room or a full apartment for one to five months. Tell us your dates and we will reply with a monthly rate.</p><a class="link" href={u('/long-stays/')}>Ask about a long stay</a></article>
+    <article><Photo id="veda-stage" sizes="(max-width: 900px) 92vw, 46vw" /><h2>A wedding downstairs, beds upstairs</h2><p>Veda Banquet Hall is in the same complex. It seats 200, and your guests can walk back to their rooms when the evening ends.</p><a class="link" href={u('/veda-banquet-hall/')}>See Veda Banquet Hall</a></article>
+  </section>
+</Base>
